@@ -22,10 +22,15 @@
     <light pos="0 0 5" dir="0 0 -1" diffuse="1 1 1"/>
 
     <body name="base_link" pos="0 0 0.65" euler="0 0 0">
-      <freejoint name="float_base"/> <geom type="box" size="0.05 0.2 0.075" rgba="0.8 0.8 0.8 1"/>
-      <site name="imu" pos="0 0 0" quat="1 0 0 0" size="0.01"/> <body name="left_l1" pos="0 0.1 -0.05">
+      <freejoint name="float_base"/> 
+      <geom type="box" size="0.05 0.2 0.075" rgba="0.8 0.8 0.8 1"/>
+      <site name="imu" pos="0 0 0" quat="1 0 0 0" size="0.01"/> 
+
+      <body name="left_l1" pos="0 0.1 -0.05">
         <inertial pos="0 0 -0.15" mass="0.5" diaginertia="0.005 0.005 0.001"/>
-        <joint name="left_hip" pos="0 0 0" axis="0 1 0" range="-0.5 1.5"/>
+        <joint name="left_hip_roll" pos="0 0 0" axis="1 0 0" range="-0.3 0.5"/>
+        <joint name="left_hip_yaw" pos="0 0 0" axis="0 0 1" range="-0.5 0.5"/>
+        <joint name="left_hip_pitch" pos="0 0 0" axis="0 1 0" range="-0.5 1.5"/>
         <geom type="box" size="0.02 0.02 0.15" pos="0 0 -0.15" rgba="0 0.8 0 1"/>
         
         <body name="left_l2" pos="0 0 -0.3">
@@ -45,7 +50,9 @@
 
       <body name="right_l1" pos="0 -0.1 -0.05">
         <inertial pos="0 0 -0.15" mass="0.5" diaginertia="0.005 0.005 0.001"/>
-        <joint name="right_hip" pos="0 0 0" axis="0 1 0" range="-0.5 1.5"/>
+        <joint name="right_hip_roll" pos="0 0 0" axis="1 0 0" range="-0.5 0.3"/>
+        <joint name="right_hip_yaw" pos="0 0 0" axis="0 0 1" range="-0.5 0.5"/>
+        <joint name="right_hip_pitch" pos="0 0 0" axis="0 1 0" range="-0.5 1.5"/>
         <geom type="box" size="0.02 0.02 0.15" pos="0 0 -0.15" rgba="0 0 0.8 1"/>
         
         <body name="right_l2" pos="0 0 -0.3">
@@ -75,12 +82,16 @@
   </contact>
 
   <actuator>
-    <motor name="M_hip_l_pitch" joint="left_hip" gear="18.2" ctrllimited="true" ctrlrange="-21 21"/>
+    <motor name="M_hip_l_roll" joint="left_hip_roll" gear="16.2" ctrllimited="true" ctrlrange="-19 19"/>
+    <motor name="M_hip_l_yaw" joint="left_hip_yaw" gear="16.2" ctrllimited="true" ctrlrange="-9.8 9.8"/>
+    <motor name="M_hip_l_pitch" joint="left_hip_pitch" gear="18.2" ctrllimited="true" ctrlrange="-21 21"/>
     <motor name="M_knee_l_pitch" joint="left_knee" gear="18.2" ctrllimited="true" ctrlrange="-21 21"/>
     <motor name="M_ankle_l_pitch" joint="left_ankle_pitch" gear="15.9" ctrllimited="true" ctrlrange="-3.6 3.6"/>
     <motor name="M_ankle_l_roll" joint="left_ankle_roll" gear="15.9" ctrllimited="true" ctrlrange="-3.6 3.6"/>
     
-    <motor name="M_hip_r_pitch" joint="right_hip" gear="18.2" ctrllimited="true" ctrlrange="-21 21"/>
+    <motor name="M_hip_r_roll" joint="right_hip_roll" gear="16.2" ctrllimited="true" ctrlrange="-19 19"/>
+    <motor name="M_hip_r_yaw" joint="right_hip_yaw" gear="16.2" ctrllimited="true" ctrlrange="-9.8 9.8"/>
+    <motor name="M_hip_r_pitch" joint="right_hip_pitch" gear="18.2" ctrllimited="true" ctrlrange="-21 21"/>
     <motor name="M_knee_r_pitch" joint="right_knee" gear="18.2" ctrllimited="true" ctrlrange="-21 21"/>
     <motor name="M_ankle_r_pitch" joint="right_ankle_pitch" gear="15.9" ctrllimited="true" ctrlrange="-3.6 3.6"/>
     <motor name="M_ankle_r_roll" joint="right_ankle_roll" gear="15.9" ctrllimited="true" ctrlrange="-3.6 3.6"/>

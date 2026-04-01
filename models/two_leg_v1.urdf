@@ -22,10 +22,34 @@
     </collision>
   </link>
 
-  <joint name="left_hip" type="revolute">
+  <joint name="left_hip_roll" type="revolute">
     <parent link="base_link"/>
-    <child link="left_l1"/>
+    <child link="left_hip_roll_link"/>
     <origin xyz="0 0.1 -0.05" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.3" upper="0.5" effort="191.0" velocity="12.5"/>
+    <dynamics damping="1.0" friction="0.5"/>
+  </joint>
+  <link name="left_hip_roll_link">
+    <inertial><mass value="0.01"/><origin xyz="0 0 0"/><inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/></inertial>
+  </link>
+
+  <joint name="left_hip_yaw" type="revolute">
+    <parent link="left_hip_roll_link"/>
+    <child link="left_hip_yaw_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.5" upper="0.5" effort="191.0" velocity="12.5"/>
+    <dynamics damping="1.0" friction="0.5"/>
+  </joint>
+  <link name="left_hip_yaw_link">
+    <inertial><mass value="0.01"/><origin xyz="0 0 0"/><inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/></inertial>
+  </link>
+
+  <joint name="left_hip_pitch" type="revolute">
+    <parent link="left_hip_yaw_link"/>
+    <child link="left_l1"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
     <limit lower="-0.5" upper="1.5" effort="191.0" velocity="12.5"/>
     <dynamics damping="1.0" friction="0.5"/>
@@ -109,10 +133,34 @@
   </joint>
   <link name="left_foot_roll_link"><inertial><mass value="0.001"/><inertia ixx="1e-6" iyy="1e-6" izz="1e-6" ixy="0" ixz="0" iyz="0"/></inertial></link>
 
-  <joint name="right_hip" type="revolute">
+  <joint name="right_hip_roll" type="revolute">
     <parent link="base_link"/>
-    <child link="right_l1"/>
+    <child link="right_hip_roll_link"/>
     <origin xyz="0 -0.1 -0.05" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.5" upper="0.3" effort="191.0" velocity="12.5"/>
+    <dynamics damping="1.0" friction="0.5"/>
+  </joint>
+  <link name="right_hip_roll_link">
+    <inertial><mass value="0.01"/><origin xyz="0 0 0"/><inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/></inertial>
+  </link>
+
+  <joint name="right_hip_yaw" type="revolute">
+    <parent link="right_hip_roll_link"/>
+    <child link="right_hip_yaw_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.5" upper="0.5" effort="191.0" velocity="12.5"/>
+    <dynamics damping="1.0" friction="0.5"/>
+  </joint>
+  <link name="right_hip_yaw_link">
+    <inertial><mass value="0.01"/><origin xyz="0 0 0"/><inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/></inertial>
+  </link>
+
+  <joint name="right_hip_pitch" type="revolute">
+    <parent link="right_hip_yaw_link"/>
+    <child link="right_l1"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
     <limit lower="-0.5" upper="1.5" effort="191.0" velocity="12.5"/>
     <dynamics damping="1.0" friction="0.5"/>
@@ -196,52 +244,65 @@
   </joint>
   <link name="right_foot_roll_link"><inertial><mass value="0.001"/><inertia ixx="1e-6" iyy="1e-6" izz="1e-6" ixy="0" ixz="0" iyz="0"/></inertial></link>
 
-  <transmission name="trans_left_hip">
+  <transmission name="trans_left_hip_roll">
     <type>transmission_interface/SimpleTransmission</type>
-    <joint name="left_hip"><hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface></joint>
+    <joint name="left_hip_roll"><hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface></joint>
+    <actuator name="M_hip_l_roll"><mechanicalReduction>16.2</mechanicalReduction></actuator>
+  </transmission>
+  <transmission name="trans_left_hip_yaw">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="left_hip_yaw"><hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface></joint>
+    <actuator name="M_hip_l_yaw"><mechanicalReduction>16.2</mechanicalReduction></actuator>
+  </transmission>
+  <transmission name="trans_left_hip_pitch">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="left_hip_pitch"><hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface></joint>
     <actuator name="M_hip_l_pitch"><mechanicalReduction>18.2</mechanicalReduction></actuator>
   </transmission>
-
   <transmission name="trans_left_knee">
     <type>transmission_interface/SimpleTransmission</type>
     <joint name="left_knee"><hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface></joint>
     <actuator name="M_knee_l_pitch"><mechanicalReduction>18.2</mechanicalReduction></actuator>
   </transmission>
-
   <transmission name="trans_left_ankle_pitch">
     <type>transmission_interface/SimpleTransmission</type>
     <joint name="left_ankle_pitch"><hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface></joint>
     <actuator name="M_ankle_l_pitch"><mechanicalReduction>15.9</mechanicalReduction></actuator>
   </transmission>
-
   <transmission name="trans_left_ankle_roll">
     <type>transmission_interface/SimpleTransmission</type>
     <joint name="left_ankle_roll"><hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface></joint>
     <actuator name="M_ankle_l_roll"><mechanicalReduction>15.9</mechanicalReduction></actuator>
   </transmission>
 
-  <transmission name="trans_right_hip">
+  <transmission name="trans_right_hip_roll">
     <type>transmission_interface/SimpleTransmission</type>
-    <joint name="right_hip"><hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface></joint>
+    <joint name="right_hip_roll"><hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface></joint>
+    <actuator name="M_hip_r_roll"><mechanicalReduction>16.2</mechanicalReduction></actuator>
+  </transmission>
+  <transmission name="trans_right_hip_yaw">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="right_hip_yaw"><hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface></joint>
+    <actuator name="M_hip_r_yaw"><mechanicalReduction>16.2</mechanicalReduction></actuator>
+  </transmission>
+  <transmission name="trans_right_hip_pitch">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="right_hip_pitch"><hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface></joint>
     <actuator name="M_hip_r_pitch"><mechanicalReduction>18.2</mechanicalReduction></actuator>
   </transmission>
-
   <transmission name="trans_right_knee">
     <type>transmission_interface/SimpleTransmission</type>
     <joint name="right_knee"><hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface></joint>
     <actuator name="M_knee_r_pitch"><mechanicalReduction>18.2</mechanicalReduction></actuator>
   </transmission>
-
   <transmission name="trans_right_ankle_pitch">
     <type>transmission_interface/SimpleTransmission</type>
     <joint name="right_ankle_pitch"><hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface></joint>
     <actuator name="M_ankle_r_pitch"><mechanicalReduction>15.9</mechanicalReduction></actuator>
   </transmission>
-
   <transmission name="trans_right_ankle_roll">
     <type>transmission_interface/SimpleTransmission</type>
     <joint name="right_ankle_roll"><hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface></joint>
     <actuator name="M_ankle_r_roll"><mechanicalReduction>15.9</mechanicalReduction></actuator>
   </transmission>
-
 </robot>

@@ -64,9 +64,9 @@ private:
     //                                           "J_hip_r_pitch", "J_knee_r_pitch", "J_ankle_r_pitch", "J_ankle_r_roll"}; // joint name in urdf and jason config files
 
     const std::vector<std::string> JointName={ 
-        "J_left_hip", "J_left_knee", "J_left_ankle_pitch", "J_left_ankle_roll",
-        "J_right_hip", "J_right_knee", "J_right_ankle_pitch", "J_right_ankle_roll"
-    }; // 縮減為 8 個腿部關節                                           
+        "J_hip_l_roll", "J_hip_l_yaw", "J_hip_l_pitch", "J_knee_l_pitch", "J_ankle_l_pitch", "J_ankle_l_roll",
+        "J_hip_r_roll", "J_hip_r_yaw", "J_hip_r_pitch", "J_knee_r_pitch", "J_ankle_r_pitch", "J_ankle_r_roll"
+    }; // 縮減為 12 個腿部關節                                           
 
 };
 

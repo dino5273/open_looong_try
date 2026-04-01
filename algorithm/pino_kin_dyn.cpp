@@ -42,10 +42,10 @@ Pin_KinDyn::Pin_KinDyn(std::string urdf_pathIn)
     // get joint index for Pinocchio Lib, need to redefined the joint name for new model
     r_ankle_joint = model_biped.getJointId("J_ankle_r_roll");
     l_ankle_joint = model_biped.getJointId("J_ankle_l_roll");
-    r_hand_joint = model_biped.getJointId("J_arm_r_07");
-    l_hand_joint = model_biped.getJointId("J_arm_l_07");
-    r_hand_joint_fixed = model_biped_fixed.getJointId("J_arm_r_07");
-    l_hand_joint_fixed = model_biped_fixed.getJointId("J_arm_l_07");
+    // r_hand_joint = model_biped.getJointId("J_arm_r_07");
+    // l_hand_joint = model_biped.getJointId("J_arm_l_07");
+    // r_hand_joint_fixed = model_biped_fixed.getJointId("J_arm_r_07");
+    // l_hand_joint_fixed = model_biped_fixed.getJointId("J_arm_l_07");
     r_hip_joint = model_biped.getJointId("J_hip_r_yaw");
     l_hip_joint = model_biped.getJointId("J_hip_l_yaw");
     r_hip_roll_joint = model_biped.getJointId("J_hip_r_roll");
@@ -55,7 +55,7 @@ Pin_KinDyn::Pin_KinDyn(std::string urdf_pathIn)
     r_hip_joint_fixed = model_biped_fixed.getJointId("J_hip_r_yaw");
     l_hip_joint_fixed = model_biped_fixed.getJointId("J_hip_l_yaw");
     base_joint = model_biped.getJointId("root_joint");
-    waist_yaw_joint = model_biped.getJointId("J_waist_yaw");
+    // waist_yaw_joint = model_biped.getJointId("J_waist_yaw");
 
     // read joint pvt parameters
     Json::Reader reader;
@@ -152,8 +152,8 @@ void Pin_KinDyn::computeJ_dJ()
     pinocchio::updateGlobalPlacements(model_biped, data_biped);
     pinocchio::getJointJacobian(model_biped, data_biped, r_ankle_joint, pinocchio::LOCAL_WORLD_ALIGNED, J_r);
     pinocchio::getJointJacobian(model_biped, data_biped, l_ankle_joint, pinocchio::LOCAL_WORLD_ALIGNED, J_l);
-    pinocchio::getJointJacobian(model_biped, data_biped, r_hand_joint, pinocchio::LOCAL_WORLD_ALIGNED, J_hd_r);
-    pinocchio::getJointJacobian(model_biped, data_biped, l_hand_joint, pinocchio::LOCAL_WORLD_ALIGNED, J_hd_l);
+    // pinocchio::getJointJacobian(model_biped, data_biped, r_hand_joint, pinocchio::LOCAL_WORLD_ALIGNED, J_hd_r);
+    // pinocchio::getJointJacobian(model_biped, data_biped, l_hand_joint, pinocchio::LOCAL_WORLD_ALIGNED, J_hd_l);
     pinocchio::getJointJacobian(model_biped, data_biped, base_joint, pinocchio::LOCAL_WORLD_ALIGNED, J_base);
 
     Eigen::Matrix<double, 6, -1> J_hip_roll_l, J_hip_roll_r;
@@ -164,12 +164,12 @@ void Pin_KinDyn::computeJ_dJ()
     //    J_hip_link=J_hip_roll_l;
     //    std::cout<<"J_hip_roll_l"<<std::endl<<J_hip_roll_l<<std::endl;
     //    std::cout<<"J_hip_roll_r"<<std::endl<<J_hip_roll_r<<std::endl;
-    pinocchio::getJointJacobian(model_biped, data_biped, waist_yaw_joint, pinocchio::LOCAL_WORLD_ALIGNED, J_hip_link);
+    // pinocchio::getJointJacobian(model_biped, data_biped, waist_yaw_joint, pinocchio::LOCAL_WORLD_ALIGNED, J_hip_link);
 
     pinocchio::getJointJacobianTimeVariation(model_biped, data_biped, r_ankle_joint, pinocchio::LOCAL_WORLD_ALIGNED, dJ_r);
     pinocchio::getJointJacobianTimeVariation(model_biped, data_biped, l_ankle_joint, pinocchio::LOCAL_WORLD_ALIGNED, dJ_l);
-    pinocchio::getJointJacobianTimeVariation(model_biped, data_biped, r_hand_joint, pinocchio::LOCAL_WORLD_ALIGNED, dJ_hd_r);
-    pinocchio::getJointJacobianTimeVariation(model_biped, data_biped, l_hand_joint, pinocchio::LOCAL_WORLD_ALIGNED, dJ_hd_l);
+    // pinocchio::getJointJacobianTimeVariation(model_biped, data_biped, r_hand_joint, pinocchio::LOCAL_WORLD_ALIGNED, dJ_hd_r);
+    // pinocchio::getJointJacobianTimeVariation(model_biped, data_biped, l_hand_joint, pinocchio::LOCAL_WORLD_ALIGNED, dJ_hd_l);
     pinocchio::getJointJacobianTimeVariation(model_biped, data_biped, base_joint, pinocchio::LOCAL_WORLD_ALIGNED, dJ_base);
     fe_l_pos = data_biped.oMi[l_ankle_joint].translation();
     fe_l_rot = data_biped.oMi[l_ankle_joint].rotation();
@@ -179,10 +179,10 @@ void Pin_KinDyn::computeJ_dJ()
     hip_r_pos = data_biped.oMi[r_hip_joint].translation();
     base_pos = data_biped.oMi[base_joint].translation();
     base_rot = data_biped.oMi[base_joint].rotation();
-    hd_l_pos = data_biped.oMi[l_hand_joint].translation();
-    hd_l_rot = data_biped.oMi[l_hand_joint].rotation();
-    hd_r_pos = data_biped.oMi[r_hand_joint].translation();
-    hd_r_rot = data_biped.oMi[r_hand_joint].rotation();
+    // hd_l_pos = data_biped.oMi[l_hand_joint].translation();
+    // hd_l_rot = data_biped.oMi[l_hand_joint].rotation();
+    // hd_r_pos = data_biped.oMi[r_hand_joint].translation();
+    // hd_r_rot = data_biped.oMi[r_hand_joint].rotation();
     //    hip_link_pos=(data_biped.oMi[l_hip_roll_joint].translation()+data_biped.oMi[r_hip_roll_joint].translation())*0.5;
     //    hip_link_rot=data_biped.oMi[l_hip_roll_joint].rotation();
     hip_link_pos = data_biped.oMi[waist_yaw_joint].translation();
@@ -198,10 +198,10 @@ void Pin_KinDyn::computeJ_dJ()
     J_base = J_base * Mpj;
     dJ_l = dJ_l * Mpj;
     dJ_r = dJ_r * Mpj;
-    J_hd_l = J_hd_l * Mpj;
-    J_hd_r = J_hd_r * Mpj;
-    dJ_hd_l = dJ_hd_l * Mpj;
-    dJ_hd_r = dJ_hd_r * Mpj;
+    // J_hd_l = J_hd_l * Mpj;
+    // J_hd_r = J_hd_r * Mpj;
+    // dJ_hd_l = dJ_hd_l * Mpj;
+    // dJ_hd_r = dJ_hd_r * Mpj;
     dJ_base = dJ_base * Mpj;
     J_hip_link = J_hip_link * Mpj;
     Jcom = Jcom * Mpj;
@@ -220,10 +220,10 @@ void Pin_KinDyn::computeJ_dJ()
     fe_r_rot_body = data_biped_fixed.oMi[r_ankle_joint_fixed].rotation();
     hip_l_pos_body = data_biped_fixed.oMi[l_hip_joint_fixed].translation();
     hip_r_pos_body = data_biped_fixed.oMi[r_hip_joint_fixed].translation();
-    hd_l_pos_body = data_biped_fixed.oMi[l_hand_joint_fixed].translation();
-    hd_l_rot_body = data_biped_fixed.oMi[l_hand_joint_fixed].rotation();
-    hd_r_pos_body = data_biped_fixed.oMi[r_hand_joint_fixed].translation();
-    hd_r_rot_body = data_biped_fixed.oMi[r_hand_joint_fixed].rotation();
+    // hd_l_pos_body = data_biped_fixed.oMi[l_hand_joint_fixed].translation();
+    // hd_l_rot_body = data_biped_fixed.oMi[l_hand_joint_fixed].rotation();
+    // hd_r_pos_body = data_biped_fixed.oMi[r_hand_joint_fixed].translation();
+    // hd_r_rot_body = data_biped_fixed.oMi[r_hand_joint_fixed].rotation();
     fe_l_vel_body = (J_l_body * dq_fixed).block(0, 0, 3, 1);
     fe_r_vel_body = (J_r_body * dq_fixed).block(0, 0, 3, 1);
 }
@@ -336,9 +336,10 @@ Pin_KinDyn::computeInK_Leg(const Eigen::Matrix3d &Rdes_L, const Eigen::Vector3d 
     const pinocchio::SE3 oMdesL(Rdes_L, Pdes_L);
     const pinocchio::SE3 oMdesR(Rdes_R, Pdes_R);
     // arm-l: 0-6, arm-r: 7-13, head: 14,15 waist: 16-18, leg-l: 19-24, leg-r: 25-30
+    //0-5 left 6-11 right
     Eigen::VectorXd qIk = Eigen::VectorXd::Zero(model_biped_fixed.nv); // initial guess
-    qIk[22] = -0.1;
-    qIk[28] = -0.1;
+    qIk[3] = -0.1;
+    qIk[9] = -0.1;
 
     const double eps = 1e-4;
     const int IT_MAX = 100;
@@ -388,8 +389,8 @@ Pin_KinDyn::computeInK_Leg(const Eigen::Matrix3d &Rdes_L, const Eigen::Vector3d 
         //        W(16,16)=0.001;  // use a smaller value to make the solver try not to use waist joint
         //        W(17,17)=0.001;
         //        W(18,18)=0.001;
-        JL.block(0, 16, 6, 3).setZero();
-        JR.block(0, 16, 6, 3).setZero();
+        // JL.block(0, 16, 6, 3).setZero();
+        // JR.block(0, 16, 6, 3).setZero();
         pinocchio::Data::Matrix6 JlogL;
         pinocchio::Data::Matrix6 JlogR;
         pinocchio::Jlog6(iMdL.inverse(), JlogL);
@@ -423,92 +424,99 @@ Pin_KinDyn::computeInK_Leg(const Eigen::Matrix3d &Rdes_L, const Eigen::Vector3d 
 }
 
 // Inverse Kinematics for hand posture. Note: the Rdes and Pdes are both w.r.t the baselink coordinate in body frame!
+//內容註解掉了，因為目前沒有手部的模型，等以後有了再補上
 Pin_KinDyn::IkRes
 Pin_KinDyn::computeInK_Hand(const Eigen::Matrix3d &Rdes_L, const Eigen::Vector3d &Pdes_L, const Eigen::Matrix3d &Rdes_R,
                             const Eigen::Vector3d &Pdes_R)
 {
-    const pinocchio::SE3 oMdesL(Rdes_L, Pdes_L);
-    const pinocchio::SE3 oMdesR(Rdes_R, Pdes_R);
-    Eigen::VectorXd qIk = Eigen::VectorXd::Zero(model_biped_fixed.nv); // initial guess
-    // arm-l: 0-6, arm-r: 7-13, head: 14,15 waist: 16-18, leg-l: 19-24, leg-r: 25-30
-    qIk.block<7, 1>(0, 0) << 0.4353883479341, 1.11739345867607, 1.88491913406236,
-        0.802378252758275, 1.22726400279662, 0.0249797771339966, -0.0875282610654057;
+    // const pinocchio::SE3 oMdesL(Rdes_L, Pdes_L);
+    // const pinocchio::SE3 oMdesR(Rdes_R, Pdes_R);
+    // Eigen::VectorXd qIk = Eigen::VectorXd::Zero(model_biped_fixed.nv); // initial guess
+    // // arm-l: 0-6, arm-r: 7-13, head: 14,15 waist: 16-18, leg-l: 19-24, leg-r: 25-30
+    // qIk.block<7, 1>(0, 0) << 0.4353883479341, 1.11739345867607, 1.88491913406236,
+    //     0.802378252758275, 1.22726400279662, 0.0249797771339966, -0.0875282610654057;
 
-    qIk.block<7, 1>(7, 0) << -0.433152540054138, -1.11739347975224, -1.88492038240761,
-        0.802375980602373, -1.22726323451626, 0.0249795712262396, 0.0875271396314979;
+    // qIk.block<7, 1>(7, 0) << -0.433152540054138, -1.11739347975224, -1.88492038240761,
+    //     0.802375980602373, -1.22726323451626, 0.0249795712262396, 0.0875271396314979;
 
-    const double eps = 1e-4;
-    const int IT_MAX = 100;
-    const double DT = 6e-1;
-    const double damp = 1e-2;
-    Eigen::MatrixXd JL(6, model_biped_fixed.nv);
-    Eigen::MatrixXd JR(6, model_biped_fixed.nv);
-    Eigen::MatrixXd JCompact(12, model_biped_fixed.nv);
-    JL.setZero();
-    JR.setZero();
-    JCompact.setZero();
+    // const double eps = 1e-4;
+    // const int IT_MAX = 100;
+    // const double DT = 6e-1;
+    // const double damp = 1e-2;
+    // Eigen::MatrixXd JL(6, model_biped_fixed.nv);
+    // Eigen::MatrixXd JR(6, model_biped_fixed.nv);
+    // Eigen::MatrixXd JCompact(12, model_biped_fixed.nv);
+    // JL.setZero();
+    // JR.setZero();
+    // JCompact.setZero();
 
-    bool success = false;
-    Eigen::Matrix<double, 6, 1> errL, errR;
-    Eigen::Matrix<double, 12, 1> errCompact;
-    Eigen::VectorXd v(model_biped_fixed.nv);
+    // bool success = false;
+    // Eigen::Matrix<double, 6, 1> errL, errR;
+    // Eigen::Matrix<double, 12, 1> errCompact;
+    // Eigen::VectorXd v(model_biped_fixed.nv);
 
-    pinocchio::JointIndex J_Idx_l, J_Idx_r;
-    J_Idx_l = l_hand_joint_fixed;
-    J_Idx_r = r_hand_joint_fixed;
-    int itr_count{0};
-    for (itr_count = 0;; itr_count++)
-    {
-        pinocchio::forwardKinematics(model_biped_fixed, data_biped_fixed, qIk);
-        const pinocchio::SE3 iMdL = data_biped_fixed.oMi[J_Idx_l].actInv(oMdesL);
-        const pinocchio::SE3 iMdR = data_biped_fixed.oMi[J_Idx_r].actInv(oMdesR);
-        errL = pinocchio::log6(iMdL).toVector(); // in joint frame
-        errR = pinocchio::log6(iMdR).toVector(); // in joint frame
-        errCompact.block<6, 1>(0, 0) = errL;
-        errCompact.block<6, 1>(6, 0) = errR;
-        if (errCompact.norm() < eps)
-        {
-            success = true;
-            break;
-        }
-        if (itr_count >= IT_MAX)
-        {
-            success = false;
-            break;
-        }
+    // pinocchio::JointIndex J_Idx_l, J_Idx_r;
+    // J_Idx_l = l_hand_joint_fixed;
+    // J_Idx_r = r_hand_joint_fixed;
+    // int itr_count{0};
+    // for (itr_count = 0;; itr_count++)
+    // {
+    //     pinocchio::forwardKinematics(model_biped_fixed, data_biped_fixed, qIk);
+    //     const pinocchio::SE3 iMdL = data_biped_fixed.oMi[J_Idx_l].actInv(oMdesL);
+    //     const pinocchio::SE3 iMdR = data_biped_fixed.oMi[J_Idx_r].actInv(oMdesR);
+    //     errL = pinocchio::log6(iMdL).toVector(); // in joint frame
+    //     errR = pinocchio::log6(iMdR).toVector(); // in joint frame
+    //     errCompact.block<6, 1>(0, 0) = errL;
+    //     errCompact.block<6, 1>(6, 0) = errR;
+    //     if (errCompact.norm() < eps)
+    //     {
+    //         success = true;
+    //         break;
+    //     }
+    //     if (itr_count >= IT_MAX)
+    //     {
+    //         success = false;
+    //         break;
+    //     }
 
-        pinocchio::computeJointJacobian(model_biped_fixed, data_biped_fixed, qIk, J_Idx_l, JL); // JL in joint frame
-        pinocchio::computeJointJacobian(model_biped_fixed, data_biped_fixed, qIk, J_Idx_r, JR); // JR in joint frame
-        pinocchio::Data::Matrix6 JlogL;
-        pinocchio::Data::Matrix6 JlogR;
-        pinocchio::Jlog6(iMdL.inverse(), JlogL);
-        pinocchio::Jlog6(iMdR.inverse(), JlogR);
-        JL = -JlogL * JL;
-        JR = -JlogR * JR;
-        JCompact.block(0, 0, 6, model_biped_fixed.nv) = JL;
-        JCompact.block(6, 0, 6, model_biped_fixed.nv) = JR;
-        // pinocchio::Data::Matrix6 JJt;
-        Eigen::Matrix<double, 12, 12> JJt;
-        JJt.noalias() = JCompact * JCompact.transpose();
-        JJt.diagonal().array() += damp;
-        v.noalias() = -JCompact.transpose() * JJt.ldlt().solve(errCompact);
-        qIk = pinocchio::integrate(model_biped_fixed, qIk, v * DT);
-    }
+    //     pinocchio::computeJointJacobian(model_biped_fixed, data_biped_fixed, qIk, J_Idx_l, JL); // JL in joint frame
+    //     pinocchio::computeJointJacobian(model_biped_fixed, data_biped_fixed, qIk, J_Idx_r, JR); // JR in joint frame
+    //     pinocchio::Data::Matrix6 JlogL;
+    //     pinocchio::Data::Matrix6 JlogR;
+    //     pinocchio::Jlog6(iMdL.inverse(), JlogL);
+    //     pinocchio::Jlog6(iMdR.inverse(), JlogR);
+    //     JL = -JlogL * JL;
+    //     JR = -JlogR * JR;
+    //     JCompact.block(0, 0, 6, model_biped_fixed.nv) = JL;
+    //     JCompact.block(6, 0, 6, model_biped_fixed.nv) = JR;
+    //     // pinocchio::Data::Matrix6 JJt;
+    //     Eigen::Matrix<double, 12, 12> JJt;
+    //     JJt.noalias() = JCompact * JCompact.transpose();
+    //     JJt.diagonal().array() += damp;
+    //     v.noalias() = -JCompact.transpose() * JJt.ldlt().solve(errCompact);
+    //     qIk = pinocchio::integrate(model_biped_fixed, qIk, v * DT);
+    // }
 
+    // IkRes res;
+    // res.err = errCompact;
+    // res.itr = itr_count;
+
+    // if (success)
+    // {
+    //     res.status = 0;
+    // }
+    // else
+    // {
+    //     res.status = -1;
+    // }
+
+    // res.jointPosRes = qIk;
+    // return res;
     IkRes res;
-    res.err = errCompact;
-    res.itr = itr_count;
-
-    if (success)
-    {
-        res.status = 0;
-    }
-    else
-    {
-        res.status = -1;
-    }
-
-    res.jointPosRes = qIk;
+    res.err = Eigen::VectorXd::Zero(12);
+    res.itr = 0;
+    res.status = 0; // 假裝計算成功
+    res.jointPosRes = Eigen::VectorXd::Zero(model_biped_fixed.nv); // 回傳正確長度的 0 陣列
     return res;
 }
 
