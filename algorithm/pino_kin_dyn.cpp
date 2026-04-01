@@ -185,8 +185,10 @@ void Pin_KinDyn::computeJ_dJ()
     // hd_r_rot = data_biped.oMi[r_hand_joint].rotation();
     //    hip_link_pos=(data_biped.oMi[l_hip_roll_joint].translation()+data_biped.oMi[r_hip_roll_joint].translation())*0.5;
     //    hip_link_rot=data_biped.oMi[l_hip_roll_joint].rotation();
-    hip_link_pos = data_biped.oMi[waist_yaw_joint].translation();
-    hip_link_rot = data_biped.oMi[waist_yaw_joint].rotation();
+    // hip_link_pos = data_biped.oMi[waist_yaw_joint].translation();
+    // hip_link_rot = data_biped.oMi[waist_yaw_joint].rotation();
+    hip_link_pos = base_pos;
+    hip_link_rot = base_rot;
     Jcom = data_biped.Jcom;
 
     Eigen::MatrixXd Mpj; // transform into world frame, and accept dq that in world frame
