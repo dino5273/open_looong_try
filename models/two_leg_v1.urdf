@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="two_leg_v1">
+  <material name="gray"><color rgba="0.8 0.8 0.8 1.0"/></material>
+  <material name="green"><color rgba="0.0 0.8 0.0 1.0"/></material>
+  <material name="blue"><color rgba="0.0 0.0 0.8 1.0"/></material>
+  <material name="red"><color rgba="1.0 0.0 0.0 1.0"/></material>
+
+  <link name="base_link">
+    <inertial>
+      <mass value="2.0"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.02" ixy="0" ixz="0" iyy="0.02" iyz="0" izz="0.02"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.1 0.4 0.15"/></geometry>
+      <material name="gray"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.1 0.4 0.15"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="left_hip" type="revolute">
+    <parent link="base_link"/>
+    <child link="left_l1"/>
+    <origin xyz="0 0.1 -0.05" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.5" upper="1.5" effort="191.0" velocity="12.5"/>
+    <dynamics damping="1.0" friction="0.5"/>
+  </joint>
+
+  <link name="left_l1">
+    <inertial>
+      <origin xyz="0 0 -0.15" rpy="0 0 0"/>
+      <mass value="0.5"/>
+      <inertia ixx="0.005" ixy="0" ixz="0" iyy="0.005" iyz="0" izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -0.15" rpy="0 0 0"/>
+      <geometry><box size="0.04 0.04 0.3"/></geometry>
+      <material name="green"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.15" rpy="0 0 0"/>
+      <geometry><box size="0.04 0.04 0.3"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="left_knee" type="revolute">
+    <parent link="left_l1"/>
+    <child link="left_l2"/>
+    <origin xyz="0 0 -0.3" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0" upper="2.5" effort="191.0" velocity="12.5"/>
+    <dynamics damping="1.0" friction="0.5"/>
+  </joint>
+
+  <link name="left_l2">
+    <inertial>
+      <origin xyz="0 0 -0.15" rpy="0 0 0"/>
+      <mass value="0.5"/>
+      <inertia ixx="0.005" ixy="0" ixz="0" iyy="0.005" iyz="0" izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -0.15" rpy="0 0 0"/>
+      <geometry><box size="0.04 0.04 0.3"/></geometry>
+      <material name="green"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.15" rpy="0 0 0"/>
+      <geometry><box size="0.04 0.04 0.3"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="left_ankle_pitch" type="revolute">
+    <parent link="left_l2"/>
+    <child link="left_foot"/>
+    <origin xyz="0 0 -0.3" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.8" upper="0.8" effort="191.0" velocity="12.5"/>
+    <dynamics damping="1.0" friction="0.5"/>
+  </joint>
+
+  <link name="left_foot">
+    <inertial>
+      <origin xyz="0.01 0 -0.01" rpy="0 0 0"/>
+      <mass value="0.1"/>
+      <inertia ixx="0.0005" ixy="0" ixz="0" iyy="0.0005" iyz="0" izz="0.0002"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.01 0 -0.01" rpy="0 0 0"/>
+      <geometry><box size="0.1 0.06 0.01"/></geometry>
+      <material name="red"/>
+    </visual>
+    <collision>
+      <origin xyz="0.01 0 -0.01" rpy="0 0 0"/>
+      <geometry><box size="0.1 0.06 0.01"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="left_ankle_roll" type="revolute">
+    <parent link="left_foot"/>
+    <child link="left_foot_roll_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.3" upper="0.3" effort="191.0" velocity="12.5"/>
+  </joint>
+  <link name="left_foot_roll_link"><inertial><mass value="0.001"/><inertia ixx="1e-6" iyy="1e-6" izz="1e-6" ixy="0" ixz="0" iyz="0"/></inertial></link>
+
+  <joint name="right_hip" type="revolute">
+    <parent link="base_link"/>
+    <child link="right_l1"/>
+    <origin xyz="0 -0.1 -0.05" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.5" upper="1.5" effort="191.0" velocity="12.5"/>
+    <dynamics damping="1.0" friction="0.5"/>
+  </joint>
+
+  <link name="right_l1">
+    <inertial>
+      <origin xyz="0 0 -0.15" rpy="0 0 0"/>
+      <mass value="0.5"/>
+      <inertia ixx="0.005" ixy="0" ixz="0" iyy="0.005" iyz="0" izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -0.15" rpy="0 0 0"/>
+      <geometry><box size="0.04 0.04 0.3"/></geometry>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.15" rpy="0 0 0"/>
+      <geometry><box size="0.04 0.04 0.3"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="right_knee" type="revolute">
+    <parent link="right_l1"/>
+    <child link="right_l2"/>
+    <origin xyz="0 0 -0.3" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0" upper="2.5" effort="191.0" velocity="12.5"/>
+    <dynamics damping="1.0" friction="0.5"/>
+  </joint>
+
+  <link name="right_l2">
+    <inertial>
+      <origin xyz="0 0 -0.15" rpy="0 0 0"/>
+      <mass value="0.5"/>
+      <inertia ixx="0.005" ixy="0" ixz="0" iyy="0.005" iyz="0" izz="0.001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 -0.15" rpy="0 0 0"/>
+      <geometry><box size="0.04 0.04 0.3"/></geometry>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.15" rpy="0 0 0"/>
+      <geometry><box size="0.04 0.04 0.3"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="right_ankle_pitch" type="revolute">
+    <parent link="right_l2"/>
+    <child link="right_foot"/>
+    <origin xyz="0 0 -0.3" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.8" upper="0.8" effort="191.0" velocity="12.5"/>
+    <dynamics damping="1.0" friction="0.5"/>
+  </joint>
+
+  <link name="right_foot">
+    <inertial>
+      <origin xyz="0.01 0 -0.01" rpy="0 0 0"/>
+      <mass value="0.1"/>
+      <inertia ixx="0.0005" ixy="0" ixz="0" iyy="0.0005" iyz="0" izz="0.0002"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.01 0 -0.01" rpy="0 0 0"/>
+      <geometry><box size="0.1 0.06 0.01"/></geometry>
+      <material name="red"/>
+    </visual>
+    <collision>
+      <origin xyz="0.01 0 -0.01" rpy="0 0 0"/>
+      <geometry><box size="0.1 0.06 0.01"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="right_ankle_roll" type="revolute">
+    <parent link="right_foot"/>
+    <child link="right_foot_roll_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.3" upper="0.3" effort="191.0" velocity="12.5"/>
+  </joint>
+  <link name="right_foot_roll_link"><inertial><mass value="0.001"/><inertia ixx="1e-6" iyy="1e-6" izz="1e-6" ixy="0" ixz="0" iyz="0"/></inertial></link>
+
+  <transmission name="trans_left_hip">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="left_hip"><hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface></joint>
+    <actuator name="M_hip_l_pitch"><mechanicalReduction>18.2</mechanicalReduction></actuator>
+  </transmission>
+
+  <transmission name="trans_left_knee">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="left_knee"><hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface></joint>
+    <actuator name="M_knee_l_pitch"><mechanicalReduction>18.2</mechanicalReduction></actuator>
+  </transmission>
+
+  <transmission name="trans_left_ankle_pitch">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="left_ankle_pitch"><hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface></joint>
+    <actuator name="M_ankle_l_pitch"><mechanicalReduction>15.9</mechanicalReduction></actuator>
+  </transmission>
+
+  <transmission name="trans_left_ankle_roll">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="left_ankle_roll"><hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface></joint>
+    <actuator name="M_ankle_l_roll"><mechanicalReduction>15.9</mechanicalReduction></actuator>
+  </transmission>
+
+  <transmission name="trans_right_hip">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="right_hip"><hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface></joint>
+    <actuator name="M_hip_r_pitch"><mechanicalReduction>18.2</mechanicalReduction></actuator>
+  </transmission>
+
+  <transmission name="trans_right_knee">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="right_knee"><hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface></joint>
+    <actuator name="M_knee_r_pitch"><mechanicalReduction>18.2</mechanicalReduction></actuator>
+  </transmission>
+
+  <transmission name="trans_right_ankle_pitch">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="right_ankle_pitch"><hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface></joint>
+    <actuator name="M_ankle_r_pitch"><mechanicalReduction>15.9</mechanicalReduction></actuator>
+  </transmission>
+
+  <transmission name="trans_right_ankle_roll">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="right_ankle_roll"><hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface></joint>
+    <actuator name="M_ankle_r_roll"><mechanicalReduction>15.9</mechanicalReduction></actuator>
+  </transmission>
+
+</robot>

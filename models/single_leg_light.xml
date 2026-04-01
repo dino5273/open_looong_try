@@ -1,0 +1,51 @@
+<mujoco model="single_leg_dh_standard">
+  <compiler angle="radian"/>
+  
+  <visual>
+    <headlight ambient=".4 .4 .4" diffuse=".8 .8 .8" specular="0.1 0.1 0.1"/>
+    <map znear="0.01"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1=".3 .5 .7" rgb2="0 0 0" width="512" height="512"/>
+    <texture name="grid" builtin="checker" mark="edge" rgb1="0.1 0.2 0.3" rgb2="0.2 0.3 0.4" markrgb="1 1 1" width="300" height="300"/>
+    <material name="grid" texture="grid" texrepeat="1 1" texuniform="true"/>
+  </asset>
+
+  <worldbody>
+
+    <light pos="0 0 5" dir="0 0 -1" diffuse="1 1 1"/>
+    <geom name="floor" type="plane" size="0 0 .05" material="grid"/>
+
+    <body name="pole" pos="0 0 0">
+      <geom type="cylinder" size="0.03 1.0" pos="-0.1 0 1.0" rgba="0.1 0.1 0.1 1"/>
+      <body name="base_link" pos="0 0 2" quat="0.5 0.5 0.5 0.5">
+        <geom type="box" size="0.05 0.075 0.075" rgba="0.8 0.8 0.8 1"/>
+        
+        <body name="left_l1" pos="0 0 0.02">
+          <inertial pos="0.15 0 0" quat="0.5 0.5 0.5 0.5" mass="0.5" diaginertia="0.005 0.005 0.001"/>
+          <joint name="left_hip" pos="0 0 0" axis="0 0 -1" range="-3.14 3.14" damping="0.5" frictionloss="1"/>
+          <geom type="box" size="0.15 0.02 0.02" pos="0.15 0 0" rgba="1 1 1 1"/>
+          
+          <body name="left_l2" pos="0.3 0 0.02">
+            <inertial pos="0.165 0 0" quat="0.5 0.5 0.5 0.5" mass="0.5" diaginertia="0.005 0.005 0.001"/>
+            <joint name="left_knee" pos="0 0 0" axis="0 0 -1" range="-3.14 3.14" damping="0.5" frictionloss="1"/>
+            <geom type="box" size="0.165 0.02 0.02" pos="0.165 0 0" rgba="1 1 1 1"/>
+            
+            <body name="left_foot" pos="0.33 0 0">
+              <geom type="sphere" size="0.05" rgba="1 0 0 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+    <contact>
+      <exclude body1="base_link" body2="left_l1"/>
+      <exclude body1="left_l1" body2="left_l2"/>
+  </contact>
+    <actuator>
+      <position name="hip_motor" joint="left_hip" ctrlrange="-3.14 3.14" ctrllimited="true"/>
+      <position name="knee_motor" joint="left_knee" ctrlrange="-3.14 3.14" ctrllimited="true"/>
+  </actuator>
+</mujoco>

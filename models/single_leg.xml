@@ -1,0 +1,14 @@
+<mujoco model="single_leg_dh_standard">
+  <compiler angle="radian"/>
+
+  <worldbody>
+    <body name="left_l1" pos="-7.34641e-08 0.02 2" quat="0.499998 -0.500002 0.5 0.5">
+      <inertial pos="0.15 0 0" quat="0.5 0.5 0.5 0.5" mass="0.5" diaginertia="0.005 0.005 0.001"/>
+      <joint name="left_hip" pos="0 0 0" axis="0 0 -1" range="-3.14 3.14" actuatorfrcrange="-50000 50000" damping="0.5" frictionloss="1"/>
+      <body name="left_l2" pos="0.3 0 0.02">
+        <inertial pos="0.1925 0 0" quat="0.5 0.5 0.5 0.5" mass="0.6" diaginertia="0.00736875 0.00736875 0.0011"/>
+        <joint name="left_knee" pos="0 0 0" axis="0 0 -1" range="-3.14 3.14" actuatorfrcrange="-50000 50000" damping="0.5" frictionloss="1"/>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

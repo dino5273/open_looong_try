@@ -1,0 +1,97 @@
+<mujoco model="two_leg_v1_aligned">
+  <compiler angle="radian" meshdir="meshes/"/>
+  
+  <option timestep="0.001" tolerance="1e-10" solver="Newton" jacobian="dense" cone="pyramidal" gravity="0 0 -9.81">
+    <flag contact="enable" energy="enable"/>
+  </option>
+
+  <default>
+    <geom condim="3" friction="1 0.005 0.0001" solref="0.02 1" solimp="0.9 0.99 0.001" margin="0.001"/>
+    <joint armature="0.01" frictionloss="2" damping="0.1" limited="true"/>
+    <motor ctrllimited="true" ctrlrange="-191 191" gear="1"/>
+  </default>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1=".3 .5 .7" rgb2="0 0 0" width="512" height="512"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" width="512" height="512"/>
+    <material name="grid" texture="grid" texrepeat="5 5" texuniform="true" reflectance="0.2"/>
+  </asset>
+
+  <worldbody>
+    <geom name="floor" type="plane" size="10 10 0.1" material="grid" friction="1.2 0.1 0.1"/>
+    <light pos="0 0 5" dir="0 0 -1" diffuse="1 1 1"/>
+
+    <body name="base_link" pos="0 0 0.65" euler="0 0 0">
+      <freejoint name="float_base"/> <geom type="box" size="0.05 0.2 0.075" rgba="0.8 0.8 0.8 1"/>
+      <site name="imu" pos="0 0 0" quat="1 0 0 0" size="0.01"/> <body name="left_l1" pos="0 0.1 -0.05">
+        <inertial pos="0 0 -0.15" mass="0.5" diaginertia="0.005 0.005 0.001"/>
+        <joint name="left_hip" pos="0 0 0" axis="0 1 0" range="-0.5 1.5"/>
+        <geom type="box" size="0.02 0.02 0.15" pos="0 0 -0.15" rgba="0 0.8 0 1"/>
+        
+        <body name="left_l2" pos="0 0 -0.3">
+          <inertial pos="0 0 -0.15" mass="0.5" diaginertia="0.005 0.005 0.001"/>
+          <joint name="left_knee" pos="0 0 0" axis="0 1 0" range="0.0 2.5"/>
+          <geom type="box" size="0.02 0.02 0.15" pos="0 0 -0.15" rgba="0 0.8 0 1"/>
+          
+          <body name="left_foot" pos="0 0 -0.3">
+            <inertial pos="0.01 0 -0.01" mass="0.1" diaginertia="0.0005 0.0005 0.0002"/>
+            <joint name="left_ankle_pitch" pos="0 0 0" axis="0 1 0" range="-0.8 0.8"/>
+            <joint name="left_ankle_roll" pos="0 0 0" axis="1 0 0" range="-0.3 0.3"/>
+            <geom type="box" size="0.05 0.03 0.005" pos="0.01 0 -0.01" rgba="1 0 0 1" friction="1.5 0.1 0.1"/>
+            <site name="lf-tc" type="box" size="0.051 0.031 0.006" pos="0.01 0 -0.01" rgba="0 1 0 0" />
+          </body>
+        </body>
+      </body>
+
+      <body name="right_l1" pos="0 -0.1 -0.05">
+        <inertial pos="0 0 -0.15" mass="0.5" diaginertia="0.005 0.005 0.001"/>
+        <joint name="right_hip" pos="0 0 0" axis="0 1 0" range="-0.5 1.5"/>
+        <geom type="box" size="0.02 0.02 0.15" pos="0 0 -0.15" rgba="0 0 0.8 1"/>
+        
+        <body name="right_l2" pos="0 0 -0.3">
+          <inertial pos="0 0 -0.15" mass="0.5" diaginertia="0.005 0.005 0.001"/>
+          <joint name="right_knee" pos="0 0 0" axis="0 1 0" range="0.0 2.5"/>
+          <geom type="box" size="0.02 0.02 0.15" pos="0 0 -0.15" rgba="0 0 0.8 1"/>
+          
+          <body name="right_foot" pos="0 0 -0.3">
+            <inertial pos="0.01 0 -0.01" mass="0.1" diaginertia="0.0005 0.0005 0.0002"/>
+            <joint name="right_ankle_pitch" pos="0 0 0" axis="0 1 0" range="-0.8 0.8"/>
+            <joint name="right_ankle_roll" pos="0 0 0" axis="1 0 0" range="-0.3 0.3"/>
+            <geom type="box" size="0.05 0.03 0.005" pos="0.01 0 -0.01" rgba="1 0 0 1" friction="1.5 0.1 0.1"/>
+            <site name="rf-tc" type="box" size="0.051 0.031 0.006" pos="0.01 0 -0.01" rgba="0 1 0 0" />
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="base_link" body2="left_l1"/>
+    <exclude body1="left_l1" body2="left_l2"/>
+    <exclude body1="left_l2" body2="left_foot"/>
+    <exclude body1="base_link" body2="right_l1"/>
+    <exclude body1="right_l1" body2="right_l2"/>
+    <exclude body1="right_l2" body2="right_foot"/>
+  </contact>
+
+  <actuator>
+    <motor name="M_hip_l_pitch" joint="left_hip" gear="18.2" ctrllimited="true" ctrlrange="-21 21"/>
+    <motor name="M_knee_l_pitch" joint="left_knee" gear="18.2" ctrllimited="true" ctrlrange="-21 21"/>
+    <motor name="M_ankle_l_pitch" joint="left_ankle_pitch" gear="15.9" ctrllimited="true" ctrlrange="-3.6 3.6"/>
+    <motor name="M_ankle_l_roll" joint="left_ankle_roll" gear="15.9" ctrllimited="true" ctrlrange="-3.6 3.6"/>
+    
+    <motor name="M_hip_r_pitch" joint="right_hip" gear="18.2" ctrllimited="true" ctrlrange="-21 21"/>
+    <motor name="M_knee_r_pitch" joint="right_knee" gear="18.2" ctrllimited="true" ctrlrange="-21 21"/>
+    <motor name="M_ankle_r_pitch" joint="right_ankle_pitch" gear="15.9" ctrllimited="true" ctrlrange="-3.6 3.6"/>
+    <motor name="M_ankle_r_roll" joint="right_ankle_roll" gear="15.9" ctrllimited="true" ctrlrange="-3.6 3.6"/>
+  </actuator>
+
+  <sensor>
+    <framequat name="baselink-quat" objtype="site" objname="imu" />
+    <velocimeter name="baselink-velocity" site="imu" />
+    <gyro name="baselink-gyro" site="imu" />
+    <accelerometer name="baselink-baseAcc" site="imu" />
+    <touch name="lf-touch" site="lf-tc" />
+    <touch name="rf-touch" site="rf-tc" />
+  </sensor>
+</mujoco>
